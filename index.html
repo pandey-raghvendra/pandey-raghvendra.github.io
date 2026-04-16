@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raghvendra Pandey — DevOps / SRE / Platform Engineer</title>
+    <meta name="description" content="Raghvendra Pandey — DevOps, SRE & Platform Engineer with 9+ years building and scaling cloud infrastructure in production. Kubernetes, Terraform, AWS, CI/CD.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e17;
+            --bg-card: #111827;
+            --bg-card-hover: #1a2332;
+            --text: #e2e8f0;
+            --text-muted: #8892a4;
+            --accent: #22d3ee;
+            --accent-dim: rgba(34, 211, 238, 0.12);
+            --accent-glow: rgba(34, 211, 238, 0.25);
+            --green: #34d399;
+            --orange: #fb923c;
+            --purple: #a78bfa;
+            --border: #1e293b;
+            --mono: 'JetBrains Mono', monospace;
+            --sans: 'Outfit', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Gradient orb */
+        .orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.06) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-2 {
+            top: auto;
+            right: auto;
+            bottom: -300px;
+            left: -200px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.04) 0%, transparent 70%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── NAV ── */
+        nav {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--mono);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: -0.3px;
+        }
+
+        .logo span { color: var(--text-muted); }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 100px 0 80px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 32px;
+            font-family: var(--mono);
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 60px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 560px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-family: var(--sans);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── SECTION SHARED ── */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            font-family: var(--mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            letter-spacing: -0.8px;
+        }
+
+        /* ── TECH STACK ── */
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .stack-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .stack-card:hover {
+            border-color: rgba(34, 211, 238, 0.3);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .stack-card-icon {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .stack-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.2px;
+        }
+
+        .stack-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-family: var(--mono);
+        }
+
+        /* ── EXPERIENCE HIGHLIGHTS ── */
+        .highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .highlight-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .highlight-item:hover {
+            border-color: rgba(34, 211, 238, 0.3);
+            background: var(--bg-card-hover);
+        }
+
+        .highlight-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        .highlight-icon.mesh { background: rgba(34, 211, 238, 0.1); }
+        .highlight-icon.k8s { background: rgba(167, 139, 250, 0.1); }
+        .highlight-icon.cicd { background: rgba(52, 211, 153, 0.1); }
+        .highlight-icon.obs { background: rgba(251, 146, 60, 0.1); }
+
+        .highlight-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
+        }
+
+        .highlight-content p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ── PROJECTS ── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: rgba(34, 211, 238, 0.3);
+            background: var(--bg-card-hover);
+            transform: translateY(-3px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .project-lang {
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .lang-hcl { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+        .lang-docker { background: rgba(34, 211, 238, 0.15); color: var(--accent); }
+
+        .project-card h3 {
+            font-family: var(--mono);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .project-tags span {
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+        }
+
+        /* ── BLOG / WRITING ── */
+        .writing-cta {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .writing-cta h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .writing-cta p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        /* ── CONTACT ── */
+        .contact-section {
+            padding: 80px 0 100px;
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            margin-bottom: 16px;
+        }
+
+        .contact-section p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 36px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.25s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .contact-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        footer p {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ── TERMINAL BLOCK ── */
+        .terminal {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 48px;
+        }
+
+        .terminal-header {
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.03);
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+
+        .terminal-body {
+            padding: 20px 24px;
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .terminal-body .prompt {
+            color: var(--green);
+        }
+
+        .terminal-body .cmd {
+            color: var(--text);
+        }
+
+        .terminal-body .output {
+            color: var(--text-muted);
+        }
+
+        .terminal-body .val {
+            color: var(--accent);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            .hero { padding: 60px 0 50px; }
+            section { padding: 50px 0; }
+            .nav-links { gap: 16px; }
+            .nav-links a { font-size: 13px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .highlight-item { flex-direction: column; gap: 12px; }
+            .hero-links { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+
+        /* ── ANIMATIONS ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb"></div>
+<div class="orb orb-2"></div>
+
+<div class="container">
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">raghvendra<span>.dev</span></div>
+        <ul class="nav-links">
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="fade-in">
+            <div class="status-badge">Open to opportunities</div>
+        </div>
+        <div class="fade-in">
+            <h1>Raghvendra Pandey<br><span class="highlight">DevOps / SRE / Platform Engineer</span></h1>
+        </div>
+        <div class="fade-in">
+            <p class="hero-sub">9+ years building and scaling cloud infrastructure in production. I make infrastructure reliable, automated, and developer-friendly — from provisioning clusters to designing CI/CD workflows and observability systems.</p>
+        </div>
+        <div class="hero-links fade-in">
+            <a href="https://www.linkedin.com/in/raghvendra-pandey-er" target="_blank" class="btn btn-primary">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+            </a>
+            <a href="https://github.com/pandey-raghvendra" target="_blank" class="btn btn-secondary">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+            </a>
+        </div>
+
+        <!-- Terminal -->
+        <div class="terminal fade-in">
+            <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+            </div>
+            <div class="terminal-body">
+                <span class="prompt">raghvendra@sre</span> <span class="cmd">~ $ cat about.yaml</span><br>
+                <span class="output">name:</span> <span class="val">Raghvendra Pandey</span><br>
+                <span class="output">role:</span> <span class="val">DevOps / SRE / Platform Engineer</span><br>
+                <span class="output">experience:</span> <span class="val">9+ years</span><br>
+                <span class="output">location:</span> <span class="val">India (Remote / On-site)</span><br>
+                <span class="output">focus:</span> <span class="val">[reliability, automation, platform-engineering]</span><br>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="stack">
+        <div class="section-label">// Tech Stack</div>
+        <h2 class="section-title">Tools I Work With Daily</h2>
+        <div class="stack-grid">
+            <div class="stack-card">
+                <div class="stack-card-icon">☁️</div>
+                <h3>Cloud & Compute</h3>
+                <p>AWS · EKS · Fargate · EC2 · RDS · S3 · IAM · CloudWatch · VPC</p>
+            </div>
+            <div class="stack-card">
+                <div class="stack-card-icon">🐳</div>
+                <h3>Containers & Orchestration</h3>
+                <p>Kubernetes · Docker · Helm · Kustomize · Container Security</p>
+            </div>
+            <div class="stack-card">
+                <div class="stack-card-icon">🔀</div>
+                <h3>Service Mesh</h3>
+                <p>Istio · Consul · Traffic Management · mTLS · Observability</p>
+            </div>
+            <div class="stack-card">
+                <div class="stack-card-icon">🏗️</div>
+                <h3>Infrastructure as Code</h3>
+                <p>Terraform · CloudFormation · Modules · State Management</p>
+            </div>
+            <div class="stack-card">
+                <div class="stack-card-icon">🚀</div>
+                <h3>CI/CD & GitOps</h3>
+                <p>Jenkins · ArgoCD · GitHub Actions · CodeDeploy · Pipelines</p>
+            </div>
+            <div class="stack-card">
+                <div class="stack-card-icon">📊</div>
+                <h3>Observability</h3>
+                <p>Prometheus · Grafana · ELK/EFK · CloudWatch · Alerting · SLOs</p>
+            </div>
+            <div class="stack-card">
+                <div class="stack-card-icon">🔧</div>
+                <h3>Languages & Scripting</h3>
+                <p>Python · Bash · Go · YAML · HCL</p>
+            </div>
+            <div class="stack-card">
+                <div class="stack-card-icon">🔒</div>
+                <h3>Security & Networking</h3>
+                <p>IAM · Secrets Management · VPC · Security Groups · WAF</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="section-label">// Production Experience</div>
+        <h2 class="section-title">What I've Built & Shipped</h2>
+        <div class="highlights">
+            <div class="highlight-item">
+                <div class="highlight-icon mesh">🔀</div>
+                <div class="highlight-content">
+                    <h3>Consul → Istio Service Mesh Migration</h3>
+                    <p>Migrated production service mesh from Consul to Istio with zero downtime. Implemented traffic management, mTLS, and observability across services.</p>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon k8s">⎈</div>
+                <div class="highlight-content">
+                    <h3>EKS Cluster Upgrades at Scale</h3>
+                    <p>Led Kubernetes version upgrades across multiple environments (dev/staging/prod), ensuring zero disruption to running workloads and CI/CD pipelines.</p>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon cicd">🚀</div>
+                <div class="highlight-content">
+                    <h3>CI/CD Pipeline Architecture</h3>
+                    <p>Designed and built CI/CD pipelines serving multiple microservices using Jenkins and ArgoCD, enabling teams to deploy with confidence.</p>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon obs">📊</div>
+                <div class="highlight-content">
+                    <h3>Production Observability Stack</h3>
+                    <p>Designed monitoring and alerting infrastructure with Prometheus, Grafana, and ELK — providing visibility into production health and SLO tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-label">// Open Source Projects</div>
+        <h2 class="section-title">Projects on GitHub</h2>
+        <div class="projects-grid">
+            <a href="https://github.com/pandey-raghvendra/wordpress-fargate" target="_blank" class="project-card">
+                <div class="project-header">
+                    <svg width="20" height="20" fill="var(--text-muted)" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    <span class="project-lang lang-hcl">HCL / Terraform</span>
+                </div>
+                <h3>wordpress-fargate</h3>
+                <p>Production-ready Terraform modules to deploy WordPress on AWS Fargate with ECS, RDS, ALB, VPC, and IAM — fully modularized.</p>
+                <div class="project-tags">
+                    <span>terraform</span>
+                    <span>aws</span>
+                    <span>fargate</span>
+                    <span>ecs</span>
+                    <span>rds</span>
+                </div>
+            </a>
+            <a href="https://github.com/pandey-raghvendra/wordpress-docker" target="_blank" class="project-card">
+                <div class="project-header">
+                    <svg width="20" height="20" fill="var(--text-muted)" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    <span class="project-lang lang-docker">Dockerfile</span>
+                </div>
+                <h3>wordpress-docker</h3>
+                <p>Dockerized WordPress with Jenkins CI/CD pipelines (build + deploy) and AWS CodeDeploy integration for automated deployments.</p>
+                <div class="project-tags">
+                    <span>docker</span>
+                    <span>jenkins</span>
+                    <span>ci-cd</span>
+                    <span>codedeploy</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="writing">
+        <div class="section-label">// Writing</div>
+        <h2 class="section-title">Articles & Blog</h2>
+        <div class="writing-cta">
+            <h3>Articles coming soon</h3>
+            <p>Writing about service mesh migrations, EKS upgrade strategies, and lessons from running infrastructure at scale.</p>
+            <a href="https://dev.to/" target="_blank" class="btn btn-secondary">Follow on Dev.to →</a>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="section-label">// Let's Connect</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <p>Open to DevOps, SRE, and Platform Engineering roles — remote or on-site in India.</p>
+        <div class="contact-links">
+            <a href="https://www.linkedin.com/in/raghvendra-pandey-er" target="_blank" class="contact-link">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+            </a>
+            <a href="https://github.com/pandey-raghvendra" target="_blank" class="contact-link">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+            </a>
+            <a href="mailto:your-email@example.com" class="contact-link">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                Email
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Raghvendra Pandey · Built with intention, deployed with confidence.</p>
+    </div>
+</footer>
+
+</body>
+</html>
