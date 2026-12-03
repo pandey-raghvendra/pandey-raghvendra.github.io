@@ -1,0 +1,42 @@
+# Raghvendra Pandey
+
+> Senior DevOps / SRE / Platform Engineer. 9+ years running cloud infrastructure in production on AWS and Azure. Based in Lucknow, India. Open to remote roles. Notice period: 60 days.
+
+## Contact
+- Email: raghav9329@gmail.com
+- LinkedIn: https://www.linkedin.com/in/raghvendra-pandey-er
+- GitHub: https://github.com/pandey-raghvendra
+## Key numbers
+- Operates a 150-node production AWS EKS cluster at 99.95% availability
+- EKS v1.29 -> v1.30 upgrade with 5 minutes of downtime
+- Refactored 600+ CI/CD pipelines into standardized YAML templates across 10 teams
+- Migrated 100+ microservices from EC2 to EKS with zero customer-facing downtime
+- Leading migration of 90+ on-prem apps to Azure App Service / Function Apps
+- Cut AWS costs 40% via FinOps rightsizing
+- Observability work cut MTTR 35% and MTTD 30%
+- Owned 500+ production incidents on a PagerDuty rotation
+
+## Experience
+- DevOps Consultant, Pellera Technologies (Apr 2023 - present)
+- Site Reliability Engineer III, Mobile Premier League (Feb 2019 - Jan 2023)
+- DevOps Engineer, Crevise Technologies (Jan 2018 - Jan 2019)
+
+## Skills
+- Cloud: AWS (EKS, EC2, RDS, DynamoDB, Lambda, S3, IAM, VPC), Azure (App Service, Function Apps, Key Vault, SQL Database)
+- Kubernetes: EKS, self-managed kubeadm/kubespray, Helm, Istio, Consul
+- IaC: Terraform (15+ reusable modules, private registry), Ansible, CloudFormation
+- CI/CD: Azure DevOps, GitHub Actions, Jenkins, ArgoCD, Harness, Atlantis
+- Messaging/data: Kafka, RabbitMQ, PostgreSQL, Redis, Elasticsearch
+- Observability: Prometheus, Grafana, Thanos, ELK, Datadog, OpenTelemetry
+- Languages: Python, Go, Bash, PowerShell
+
+## Certifications
+- Certified Kubernetes Administrator (CKA)
+- HashiCorp Certified: Terraform Associate
+- Red Hat Certified OpenShift Administrator
+- Splunk Enterprise Security Certified
+
+## Open source
+- InfraSketch (https://infrasketch.cloud): IaC-to-architecture-diagram tool, 8 formats, ~1,000 monthly users, GitHub Action + npm CLI + MCP server
+- osmo (https://github.com/pandey-raghvendra/osmo): Go CLI that absorbs Terraform drift back into .tf files
+- doppel (https://github.com/pandey-raghvendra/doppel): redaction proxy that keeps secrets out of AI coding agent context
