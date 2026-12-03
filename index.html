@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raghvendra Pandey — DevOps / SRE / Platform Engineer</title>
-    <meta name="description" content="Raghvendra Pandey — DevOps, SRE & Platform Engineer with 9+ years building and scaling cloud infrastructure in production. Kubernetes, Terraform, AWS, CI/CD.">
+    <meta name="description" content="Raghvendra Pandey — DevOps, SRE & Platform Engineer with 9+ years building and scaling cloud infrastructure in production. Kubernetes, Terraform, AWS, Azure, CI/CD.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -398,6 +398,19 @@
         .hl-icon.orange { background: rgba(251,146,60,0.1); }
         .hl-content h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
         .hl-content p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+        .hl-org { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+
+        /* ── CERTS ── */
+        .cert-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+        .cert {
+            font-family: var(--mono);
+            font-size: 12px;
+            padding: 8px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+        }
 
         /* ── FEATURED PROJECT ── */
         .featured-project {
@@ -520,6 +533,8 @@
         }
         .lang-hcl { background: rgba(167,139,250,0.12); color: var(--purple); }
         .lang-docker { background: rgba(34,211,238,0.12); color: var(--accent); }
+        .lang-go { background: rgba(34,211,238,0.12); color: var(--accent); }
+        .lang-py { background: rgba(52,211,153,0.12); color: var(--green); }
         .project-card h3 { font-family: var(--mono); font-size: 15px; font-weight: 600; margin-bottom: 10px; }
         .project-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; flex: 1; }
         .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
@@ -649,9 +664,9 @@
             <span class="role">DevOps / SRE / Platform Engineer</span>
         </h1>
         <p class="hero-sub reveal reveal-delay-2">
-            9+ years building and scaling cloud infrastructure in production.
+            9+ years building and scaling cloud infrastructure in production across AWS and Azure.
             I make infrastructure reliable, automated, and developer-friendly —
-            from provisioning clusters to CI/CD workflows, service mesh migrations,
+            from Kubernetes at scale to CI/CD standardization, service mesh migrations,
             and full-stack observability.
         </p>
         <div class="hero-ctas reveal reveal-delay-3">
@@ -683,9 +698,10 @@
                 <span class="t-key">experience:&nbsp;</span> <span class="t-str">9+ years</span><br>
                 <span class="t-key">location:&nbsp;&nbsp;&nbsp;</span> <span class="t-str">India · Remote</span><br>
                 <span class="t-key">focus:</span><br>
-                &nbsp;&nbsp;<span class="t-arr">-</span> <span class="t-str">cloud-infrastructure</span><br>
+                &nbsp;&nbsp;<span class="t-arr">-</span> <span class="t-str">kubernetes-at-scale</span><br>
                 &nbsp;&nbsp;<span class="t-arr">-</span> <span class="t-str">platform-engineering</span><br>
                 &nbsp;&nbsp;<span class="t-arr">-</span> <span class="t-str">reliability-engineering</span><br>
+                <span class="t-key">certs:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="t-str">[CKA, Terraform Associate, OpenShift Admin, Splunk ES]</span><br>
                 <span class="t-key">status:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="t-val">open-to-opportunities</span>
             </div>
         </div>
@@ -697,16 +713,16 @@
                 <div class="stat-label">Years Production</div>
             </div>
             <div class="stat">
-                <div class="stat-number">100</div>
-                <div class="stat-label">Services Migrated</div>
+                <div class="stat-number">150</div>
+                <div class="stat-label">Node EKS Cluster</div>
             </div>
             <div class="stat">
-                <div class="stat-number">120+</div>
+                <div class="stat-number">600+</div>
                 <div class="stat-label">CI/CD Pipelines</div>
             </div>
             <div class="stat">
-                <div class="stat-number">3</div>
-                <div class="stat-label">Cloud Providers</div>
+                <div class="stat-number">99.95%</div>
+                <div class="stat-label">Availability</div>
             </div>
         </div>
     </section>
@@ -718,43 +734,53 @@
         <div class="stack-grid">
             <div class="stack-card reveal reveal-delay-1">
                 <div class="stack-icon">☁️</div>
-                <h3>Cloud & Compute</h3>
-                <p>AWS · EKS · Fargate · EC2 · RDS · S3 · IAM · CloudWatch · VPC</p>
+                <h3>AWS</h3>
+                <p>EKS · EC2 · Fargate · RDS · DynamoDB · Lambda · S3 · IAM · VPC · CloudWatch</p>
             </div>
             <div class="stack-card reveal reveal-delay-2">
+                <div class="stack-icon">🔷</div>
+                <h3>Azure</h3>
+                <p>App Service · Function Apps · Key Vault · SQL Database · Monitor · VNet</p>
+            </div>
+            <div class="stack-card reveal reveal-delay-3">
                 <div class="stack-icon">🐳</div>
                 <h3>Containers & Orchestration</h3>
-                <p>Kubernetes · Docker · Helm · Kustomize</p>
+                <p>Kubernetes (EKS + kubeadm/kubespray) · Docker · Helm · Kustomize</p>
             </div>
-            <div class="stack-card reveal reveal-delay-3">
+            <div class="stack-card reveal reveal-delay-4">
                 <div class="stack-icon">🔀</div>
                 <h3>Service Mesh</h3>
-                <p>Istio · Consul · mTLS · Traffic Management</p>
-            </div>
-            <div class="stack-card reveal reveal-delay-4">
-                <div class="stack-icon">🏗️</div>
-                <h3>Infrastructure as Code</h3>
-                <p>Terraform · CloudFormation · Modules · State</p>
+                <p>Istio (Tetrate + OSS) · Consul · mTLS · Traffic Management</p>
             </div>
             <div class="stack-card reveal reveal-delay-1">
-                <div class="stack-icon">🚀</div>
-                <h3>CI/CD & GitOps</h3>
-                <p>Jenkins · ArgoCD · GitHub Actions · CodeDeploy</p>
+                <div class="stack-icon">🏗️</div>
+                <h3>Infrastructure as Code</h3>
+                <p>Terraform (Cloud, private registry) · Ansible · CloudFormation</p>
             </div>
             <div class="stack-card reveal reveal-delay-2">
-                <div class="stack-icon">📊</div>
-                <h3>Observability</h3>
-                <p>Prometheus · Grafana · ELK/EFK · CloudWatch · SLOs</p>
+                <div class="stack-icon">🚀</div>
+                <h3>CI/CD & GitOps</h3>
+                <p>ArgoCD · Harness · GitHub Actions · Azure DevOps · Jenkins · Atlantis</p>
             </div>
             <div class="stack-card reveal reveal-delay-3">
-                <div class="stack-icon">🔧</div>
-                <h3>Languages</h3>
-                <p>Python · Bash · Go · HCL · YAML</p>
+                <div class="stack-icon">📨</div>
+                <h3>Messaging & Data</h3>
+                <p>Kafka · RabbitMQ · PostgreSQL · Redis · Elasticsearch</p>
             </div>
             <div class="stack-card reveal reveal-delay-4">
+                <div class="stack-icon">📊</div>
+                <h3>Observability</h3>
+                <p>Prometheus · Grafana · Thanos · ELK/EFK · Datadog · OpenTelemetry · Jaeger</p>
+            </div>
+            <div class="stack-card reveal reveal-delay-1">
+                <div class="stack-icon">🔧</div>
+                <h3>Languages</h3>
+                <p>Python · Go · Bash · PowerShell · HCL · YAML</p>
+            </div>
+            <div class="stack-card reveal reveal-delay-2">
                 <div class="stack-icon">🔒</div>
                 <h3>Security & Networking</h3>
-                <p>IAM · Secrets Management · VPC · WAF · Security Groups</p>
+                <p>SonarQube · Tenable · Key Vault · RBAC · WAF · Akamai · Cloudflare</p>
             </div>
         </div>
     </section>
@@ -765,33 +791,43 @@
         <h2 class="section-title reveal">What I've Built & Shipped</h2>
         <div class="highlights">
             <div class="hl-item reveal reveal-delay-1">
-                <div class="hl-icon cyan">🔀</div>
+                <div class="hl-icon purple">⎈</div>
                 <div class="hl-content">
-                    <h3>Consul → Istio Service Mesh Migration</h3>
-                    <p>Migrated production service mesh from Consul to Istio across 100 services with zero downtime. Implemented mTLS, traffic management, and full observability integration.</p>
+                    <div class="hl-org">Pellera Technologies · 2023 – Present</div>
+                    <h3>150-Node Production EKS at 99.95% Availability</h3>
+                    <p>Manage and optimize a 150-node EKS cluster (PostgreSQL, ELK, Redis, 20+ namespaces). Executed v1.29 → v1.30 upgrade using rolling, cordon-drain, and blue-green strategies with only 5 minutes of downtime. Cut AWS costs 40% through FinOps-driven rightsizing.</p>
                 </div>
             </div>
             <div class="hl-item reveal reveal-delay-2">
-                <div class="hl-icon purple">⎈</div>
+                <div class="hl-icon green">🚀</div>
                 <div class="hl-content">
-                    <h3>EKS Cluster Upgrades at Scale</h3>
-                    <p>Led Kubernetes version upgrades across dev, staging, and production environments — zero disruption to workloads and CI/CD pipelines throughout.</p>
+                    <div class="hl-org">Pellera Technologies · 2023 – Present</div>
+                    <h3>600+ Pipelines Standardized · 90+ Apps to Azure</h3>
+                    <p>Refactored 600+ Azure DevOps pipelines into centralized YAML templates across 10 client teams with SonarQube and Tenable gates. Leading migration of 90+ on-prem apps to Azure App Service and Function Apps, cutting per-app cutover from 2 days to ~4 hours.</p>
                 </div>
             </div>
             <div class="hl-item reveal reveal-delay-3">
-                <div class="hl-icon green">🚀</div>
+                <div class="hl-icon cyan">🔀</div>
                 <div class="hl-content">
-                    <h3>CI/CD Architecture for 120+ Microservices</h3>
-                    <p>Designed and built end-to-end CI/CD pipelines using Jenkins and ArgoCD, enabling reliable deployments across a large microservices estate.</p>
+                    <div class="hl-org">Mobile Premier League · 2019 – 2023</div>
+                    <h3>100+ Microservices to EKS · Consul → Istio</h3>
+                    <p>Architected phased migration of 100+ microservices from EC2 to EKS with zero customer-facing downtime. Migrated service discovery from Consul to Istio with mesh expansion bridging EKS and EC2. Built Harness canary releases and cut Jenkins deploy time from 20 to 5 minutes.</p>
                 </div>
             </div>
             <div class="hl-item reveal reveal-delay-4">
                 <div class="hl-icon orange">📊</div>
                 <div class="hl-content">
-                    <h3>Full-Stack Observability Platform</h3>
-                    <p>Built monitoring and alerting infrastructure with Prometheus, Grafana, and ELK — providing deep visibility into production health and SLO tracking.</p>
+                    <div class="hl-org">Mobile Premier League · 2019 – 2023</div>
+                    <h3>Observability & SRE at 4× Peak Traffic</h3>
+                    <p>Built Prometheus/Grafana/Thanos, Jaeger, and OpenTelemetry observability — MTTR −35%, MTTD −30%. Defined SLOs for 35 services, owned 500+ incidents on PagerDuty, and ran IPL live-event war rooms at 4× baseline traffic.</p>
                 </div>
             </div>
+        </div>
+        <div class="cert-row reveal">
+            <span class="cert">CKA</span>
+            <span class="cert">HashiCorp Terraform Associate</span>
+            <span class="cert">Red Hat OpenShift Administrator</span>
+            <span class="cert">Splunk Enterprise Security</span>
         </div>
     </section>
 
@@ -806,20 +842,20 @@
                 <div>
                     <div class="featured-badge">Live Product</div>
                     <h3>InfraSketch</h3>
-                    <p>Browser-based tool that turns Terraform, Terragrunt, docker-compose, and Azure/GCP configs into architecture diagrams instantly. No install, no account required. Built with interactive drag-and-drop editor and multi-cloud support.</p>
+                    <p>Open-source tool that turns 8 IaC formats — Terraform, Terragrunt, CloudFormation, CDK, Pulumi, Kubernetes, docker-compose — into architecture diagrams instantly. 100% client-side, with blast-radius analysis, checkov and infracost overlays. Ships as a GitHub Action, npm CLI, and MCP server.</p>
                     <div class="featured-tags">
                         <span class="tag">terraform</span>
                         <span class="tag">aws</span>
-                        <span class="tag">gcp</span>
                         <span class="tag">azure</span>
-                        <span class="tag">diagrams</span>
+                        <span class="tag">gcp</span>
+                        <span class="tag">mcp</span>
                         <span class="tag">devtools</span>
                     </div>
                 </div>
                 <div class="featured-cta">
                     <div class="featured-stat">
-                        <div class="featured-stat-n">3</div>
-                        <div class="featured-stat-l">Cloud Providers</div>
+                        <div class="featured-stat-n">~1,000</div>
+                        <div class="featured-stat-l">Monthly Users</div>
                     </div>
                     <a href="https://infrasketch.cloud" target="_blank" class="btn btn-primary">Open Tool ↗</a>
                 </div>
@@ -827,7 +863,35 @@
         </div>
 
         <div class="projects-grid">
-            <a href="https://github.com/pandey-raghvendra/wordpress-fargate" target="_blank" class="project-card reveal reveal-delay-1">
+            <a href="https://github.com/pandey-raghvendra/osmo" target="_blank" class="project-card reveal reveal-delay-1">
+                <div class="project-header">
+                    <svg width="18" height="18" fill="var(--text-muted)" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    <span class="lang-pill lang-go">Go</span>
+                </div>
+                <h3>osmo</h3>
+                <p>CLI that detects Terraform/OpenTofu drift and rewrites .tf files to match real cloud state. Security-aware triage flags IAM, security group, and KMS changes; verify-and-rollback; CI-ready JSON output.</p>
+                <div class="project-tags">
+                    <span class="tag">terraform</span>
+                    <span class="tag">opentofu</span>
+                    <span class="tag">drift</span>
+                    <span class="tag">cli</span>
+                </div>
+            </a>
+            <a href="https://github.com/pandey-raghvendra/doppel" target="_blank" class="project-card reveal reveal-delay-2">
+                <div class="project-header">
+                    <svg width="18" height="18" fill="var(--text-muted)" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    <span class="lang-pill lang-py">Python</span>
+                </div>
+                <h3>doppel</h3>
+                <p>Local-first redaction proxy for AI coding agents. Masks GUIDs, IPs, and PII before requests reach the LLM and restores real values via hooks before commands execute.</p>
+                <div class="project-tags">
+                    <span class="tag">ai-agents</span>
+                    <span class="tag">security</span>
+                    <span class="tag">privacy</span>
+                    <span class="tag">proxy</span>
+                </div>
+            </a>
+            <a href="https://github.com/pandey-raghvendra/wordpress-fargate" target="_blank" class="project-card reveal reveal-delay-3">
                 <div class="project-header">
                     <svg width="18" height="18" fill="var(--text-muted)" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
                     <span class="lang-pill lang-hcl">Terraform</span>
@@ -841,7 +905,7 @@
                     <span class="tag">ecs</span>
                 </div>
             </a>
-            <a href="https://github.com/pandey-raghvendra/wordpress-docker" target="_blank" class="project-card reveal reveal-delay-2">
+            <a href="https://github.com/pandey-raghvendra/wordpress-docker" target="_blank" class="project-card reveal reveal-delay-4">
                 <div class="project-header">
                     <svg width="18" height="18" fill="var(--text-muted)" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
                     <span class="lang-pill lang-docker">Docker</span>
@@ -921,7 +985,7 @@
                     GitHub
                 </a>
                 <a href="https://infrasketch.cloud" target="_blank" class="contact-link">
-                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.950-.49-7-3.85-7-7.930 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.930 1.19 5 4.06 5 7.410 0 2.080-.8 3.970-2.1 5.39z"/></svg>
                     InfraSketch
                 </a>
             </div>
